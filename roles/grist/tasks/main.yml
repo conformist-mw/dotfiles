@@ -16,7 +16,7 @@
 - name: Grist container
   diff: false
   community.docker.docker_container:
-    image: gristlabs/grist:1.7.22
+    image: gristlabs/grist:1.7.23
     pull: true
     name: "{{ app_name }}"
     restart_policy: "unless-stopped"
