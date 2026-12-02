@@ -160,6 +160,7 @@
       # The next school day: timetable from the report portal behind this page.
       SCHOOL_MOODLE_PORTAL_PAGE: "{{ family_hub_school_moodle_portal_page }}"
       SCHOOL_MOODLE_TOMORROW_TIME: "{{ family_hub_school_moodle_tomorrow_time }}"
+      SCHOOL_MOODLE_ATTENDANCE_TIME: "{{ family_hub_school_moodle_attendance_time }}"
     volumes:
       - "{{ family_hub_dir }}:/data"
     labels:

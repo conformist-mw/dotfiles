@@ -97,3 +97,6 @@ family_hub_school_moodle_review_time: "12:00"
 family_hub_school_moodle_portal_page: ""
 # The evening plan of the next school day, posted only before a school day.
 family_hub_school_moodle_tomorrow_time: "19:00"
+# The evening summary of the day's lessons (late, left early, missed). A lesson
+# reaches the school's CRM about two hours after it ends; the last ends 14:45.
+family_hub_school_moodle_attendance_time: "18:00"
