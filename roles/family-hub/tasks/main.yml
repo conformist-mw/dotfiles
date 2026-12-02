@@ -157,6 +157,9 @@
       SCHOOL_MOODLE_WEEK0: "{{ family_hub_school_moodle_week0 }}"
       SCHOOL_MOODLE_REVIEW_DOW: "{{ family_hub_school_moodle_review_dow }}"
       SCHOOL_MOODLE_REVIEW_TIME: "{{ family_hub_school_moodle_review_time }}"
+      # The next school day: timetable from the report portal behind this page.
+      SCHOOL_MOODLE_PORTAL_PAGE: "{{ family_hub_school_moodle_portal_page }}"
+      SCHOOL_MOODLE_TOMORROW_TIME: "{{ family_hub_school_moodle_tomorrow_time }}"
     volumes:
       - "{{ family_hub_dir }}:/data"
     labels:

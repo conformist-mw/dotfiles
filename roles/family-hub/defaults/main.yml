@@ -91,3 +91,9 @@ family_hub_school_moodle_week0: "2026-08-31"
 # tests and Monday-morning lesson points are in. 0=Sun..6=Sat; empty disables.
 family_hub_school_moodle_review_dow: "1"
 family_hub_school_moodle_review_time: "12:00"
+# The Moodle page that embeds the school's report portal, where /tomorrow's
+# timetable comes from. A secret in secrets.sops.yaml (it names the school);
+# empty leaves /tomorrow off.
+family_hub_school_moodle_portal_page: ""
+# The evening plan of the next school day, posted only before a school day.
+family_hub_school_moodle_tomorrow_time: "19:00"
