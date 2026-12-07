@@ -73,6 +73,10 @@ _gjust() {
 }
 compdef _gjust gjust
 
+# claude() wrapper: each agterm tab resumes its own conversation after a restart
+# (agterm restore mode must be "re-run commands"; outside agterm it passes through)
+[[ -r ~/.config/agterm/recipes/claude-resume.zsh ]] && source ~/.config/agterm/recipes/claude-resume.zsh
+
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
 # fzf: ctrl+r searches history, ctrl+t inserts a file path, alt+c cd's into a dir

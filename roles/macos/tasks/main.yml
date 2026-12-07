@@ -31,6 +31,42 @@
     - config/revdiff/config
     - config/wezterm/wezterm.lua
 
+# Hook scripts from the agterm cookbook, wired up in the Claude Code settings below.
+- name: agterm recipes
+  copy:
+    src: dotfiles/config/agterm/recipes/
+    dest: ~/.config/agterm/recipes/
+    mode: '0755'
+  tags: claude
+
+- name: Claude Code dir
+  file:
+    path: ~/.claude
+    state: directory
+  tags: claude
+
+- name: Claude Code statusline
+  copy:
+    src: claude/statusline.sh
+    dest: ~/.claude/statusline.sh
+    mode: '0755'
+  tags: claude
+
+# The repo is public: work-only plugins and marketplaces live in
+# host_vars/macos/secrets.sops.yaml as one JSON string (sops leaves keys
+# in plaintext, and plugin names are keys) and are merged in here, hence no diff.
+# Claude Code also writes this file (/model, /plugin, /effort); a deploy
+# reverts such edits, so carry them into files/claude/settings.json first.
+- name: Claude Code settings
+  copy:
+    content: "{{ lookup('file', 'claude/settings.json') | from_json
+      | combine(claude_settings_private | default('{}') | from_json, recursive=True)
+      | to_nice_json(indent=2) }}\n"
+    dest: ~/.claude/settings.json
+    mode: '0644'
+  diff: false
+  tags: claude
+
 - name: Link Brewfile
   file:
     src: "{{ playbook_dir }}/roles/macos/files/Brewfile"

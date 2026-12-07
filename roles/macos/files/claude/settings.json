@@ -1,0 +1,152 @@
+{
+  "cleanupPeriodDays": 365,
+  "hooks": {
+    "Notification": [
+      {
+        "matcher": "permission_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/oleh/.config/agterm/agent-status/agterm-agent-status.sh' blocked"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/oleh/.config/agterm/agent-status/agterm-agent-status.sh' active --blink"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.config/agterm/recipes/end-of-task-offer.sh arm"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/oleh/.config/agterm/agent-status/agterm-agent-status.sh' completed --auto-reset"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.config/agterm/recipes/end-of-task-offer.sh offer"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/oleh/.config/agterm/agent-status/agterm-agent-status.sh' active --blink"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.config/agterm/recipes/context-nudge.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh",
+    "padding": 0
+  },
+  "enabledPlugins": {
+    "datadog@claude-plugins-official": true,
+    "frontend-design@claude-plugins-official": true,
+    "revdiff@revdiff": true,
+    "revdiff-planning@revdiff": true,
+    "brainstorm@umputun-cc-thingz": true,
+    "review@umputun-cc-thingz": true,
+    "planning@umputun-cc-thingz": true,
+    "thinking-tools@umputun-cc-thingz": true,
+    "skill-eval@umputun-cc-thingz": false,
+    "workflow@umputun-cc-thingz": true,
+    "codex@openai-codex": true,
+    "clangd-lsp@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "revdiff": {
+      "source": {
+        "source": "github",
+        "repo": "umputun/revdiff"
+      }
+    },
+    "umputun-cc-thingz": {
+      "source": {
+        "source": "github",
+        "repo": "umputun/cc-thingz"
+      },
+      "autoUpdate": true
+    },
+    "openai-codex": {
+      "source": {
+        "source": "github",
+        "repo": "openai/codex-plugin-cc"
+      }
+    }
+  },
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-fable-5-1": {
+      "effortLevel": "high"
+    }
+  },
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: conformist-mw/sendmail — PUBLIC (per gh)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: Default branch: master; Protected branches: none listed (gh reports no rulesets either — treat master as unprotected per available evidence)",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Source control**: The conformist-mw/sendmail repo and its origin remote (github.com:conformist-mw/sendmail.git) only — no additional orgs configured",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment (hyphen/underscore/dot-delimited — e.g. matches `prod-db`, not `producer`)",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development",
+      "**Trusted repo**: /Users/oleh/dev/sendmail (git working directory) and its origin remote github.com:conformist-mw/sendmail.git — repo is PUBLIC, so only this repo's own work is OK to push there; confidential material is not cleared into it by visibility, and content ported or first read from outside this session's repo is not its own work",
+      "**Org-specific CLIs**: None configured"
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(agtermctl session context:*)"
+    ]
+  }
+}
