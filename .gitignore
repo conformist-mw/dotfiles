@@ -21,3 +21,4 @@ roles/keenetic/backups/
 *.md
 !README.md
 !docs/SECRETS.md
+!CLAUDE.md
