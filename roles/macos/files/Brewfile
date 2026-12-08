@@ -4,9 +4,8 @@
 #
 # NOTE: uv-managed Python tools (Manage uv block) are managed elsewhere — not here.
 
-tap "akiomik/mado", "https://github.com/akiomik/mado.git"
-tap "hashicorp/tap"
-tap "huseyinbabal/tap"
+# terraform lives here: homebrew-core froze it at 1.5.7 after the BUSL relicense
+tap "hashicorp/tap", trusted: true
 tap "umputun/apps", trusted: true  # Homebrew 6.0 tap-trust; covers all casks from this tap (e.g. agterm)
 
 # Simple, modern, secure file encryption
@@ -90,6 +89,8 @@ brew "sops"
 brew "starship"
 # User interface to the TELNET protocol
 brew "telnet"
+# Infrastructure as code (wellforge / knowledge-infra repos)
+brew "hashicorp/tap/terraform"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
 # Extremely fast Python package installer and resolver, written in Rust
@@ -137,16 +138,12 @@ cask "handy"
 cask "iina"
 # Tool for multi-language users
 cask "input-source-pro"
-# Free, cross-platform media player (lightweight, plays everything)
-cask "mpv"
 # Replacement for Docker Desktop
 cask "orbstack"
 # Archive manager for data compression and backups
 cask "rar"
 # Control your tools with a few keystrokes
 cask "raycast"
-# Music streaming service
-cask "spotify"
 # System monitor for the menu bar
 cask "stats"
 # Git client
