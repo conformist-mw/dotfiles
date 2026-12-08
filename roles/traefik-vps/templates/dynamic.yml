@@ -35,7 +35,7 @@ http:
       entryPoints:
         - websecure
       middlewares:
-        - no-auth-chain
+        - ha-chain
       service: homeassistant
       rule: Host(`ha.{{ ansible_host }}`)
       tls:
@@ -176,6 +176,23 @@ http:
     # middleware, so this cap exists to bound a runaway client, not to guard
     # the door.
     immich-rate-limit:
+      rateLimit:
+        average: 250
+        burst: 600
+
+    # The HA frontend is code-split: a cold start or a pull-to-refresh in the
+    # companion app requests ~100 /frontend_latest chunks plus every custom-card
+    # resource in the same instant. The shared burst of 50 answered the rest
+    # with 429, the WebView died on the missing module and stayed blank until
+    # the app was killed. The password check keeps its strict limit on the
+    # /auth/login_flow router above, so this cap only bounds a runaway client.
+    ha-chain:
+      chain:
+        middlewares:
+          - ha-rate-limit
+          - compression
+
+    ha-rate-limit:
       rateLimit:
         average: 250
         burst: 600
