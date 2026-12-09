@@ -22,3 +22,5 @@ roles/keenetic/backups/
 !README.md
 !docs/SECRETS.md
 !CLAUDE.md
+# Claude Code skills deployed by the macos role
+!roles/macos/files/claude/skills/*/SKILL.md

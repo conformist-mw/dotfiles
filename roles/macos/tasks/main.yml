@@ -45,6 +45,15 @@
     state: directory
   tags: claude
 
+# Copies only the skills in files/claude/skills (agdoc = agterm html-doc-overlay
+# recipe, explain); ~/.claude/skills also holds unmanaged and synced ones, left as is.
+- name: Claude Code skills
+  copy:
+    src: claude/skills/
+    dest: ~/.claude/skills/
+    mode: preserve
+  tags: claude
+
 - name: Claude Code statusline
   copy:
     src: claude/statusline.sh

@@ -76,6 +76,9 @@ compdef _gjust gjust
 # claude() wrapper: each agterm tab resumes its own conversation after a restart
 # (agterm restore mode must be "re-run commands"; outside agterm it passes through)
 [[ -r ~/.config/agterm/recipes/claude-resume.zsh ]] && source ~/.config/agterm/recipes/claude-resume.zsh
+# agst <cmd>: the sidebar row shows active while a long command runs (just deploy-*),
+# then completed or blocked on failure
+alias agst=~/.config/agterm/recipes/agst.sh
 
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"

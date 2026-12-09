@@ -1,13 +1,51 @@
 {
   "cleanupPeriodDays": 365,
+  "env": {
+    "AGT_STATUS_SCRIPT": "/Users/oleh/.config/agterm/recipes/agent-status.sh"
+  },
   "hooks": {
-    "Notification": [
+    "SessionStart": [
       {
-        "matcher": "permission_prompt",
         "hooks": [
           {
             "type": "command",
-            "command": "'/Users/oleh/.config/agterm/agent-status/agterm-agent-status.sh' blocked"
+            "command": "~/.config/agterm/recipes/subagent-status/subagent-hook.sh conversation"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.config/agterm/recipes/agent-status.sh active --blink"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.config/agterm/recipes/subagent-status/subagent-hook.sh prompt"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.config/agterm/recipes/context-nudge.sh"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.config/agterm/recipes/subagent-status/subagent-hook.sh activity"
           }
         ]
       }
@@ -17,7 +55,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "'/Users/oleh/.config/agterm/agent-status/agterm-agent-status.sh' active --blink"
+            "command": "~/.config/agterm/recipes/agent-status.sh active --blink"
           }
         ]
       },
@@ -31,12 +69,43 @@
         ]
       }
     ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.config/agterm/recipes/subagent-status/subagent-hook.sh start"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.config/agterm/recipes/subagent-status/subagent-hook.sh stop"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.config/agterm/recipes/agent-status.sh blocked"
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "'/Users/oleh/.config/agterm/agent-status/agterm-agent-status.sh' completed --auto-reset"
+            "command": "~/.config/agterm/recipes/subagent-status/subagent-hook.sh turn-end"
           }
         ]
       },
@@ -47,14 +116,24 @@
             "command": "~/.config/agterm/recipes/end-of-task-offer.sh offer"
           }
         ]
-      }
-    ],
-    "UserPromptSubmit": [
+      },
       {
         "hooks": [
           {
             "type": "command",
-            "command": "'/Users/oleh/.config/agterm/agent-status/agterm-agent-status.sh' active --blink"
+            "command": "~/.config/agterm/recipes/save-transcript-path.py",
+            "timeout": 5,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$AGTERM_SESSION_ID\" ] && agtermctl session info --clear --target \"$AGTERM_SESSION_ID\" ${AGTERM_SOCKET:+--socket \"$AGTERM_SOCKET\"} >/dev/null 2>&1; rm -f \"${TMPDIR:-/tmp}/agterm-info-$AGTERM_SESSION_ID\"; exit 0"
           }
         ]
       },
@@ -62,7 +141,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/agterm/recipes/context-nudge.sh"
+            "command": "~/.config/agterm/recipes/subagent-status/subagent-hook.sh end"
           }
         ]
       }
