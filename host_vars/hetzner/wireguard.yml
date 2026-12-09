@@ -3,7 +3,8 @@
 # `wg_interfaces` from here.
 #
 # Public keys are NOT secret -> they live in this plaintext file.
-# Server PRIVATE keys are referenced from host_vars/hetzner/secrets.sops.yaml.
+# Server PRIVATE keys and per-peer preshared keys are referenced from
+# host_vars/hetzner/secrets.sops.yaml.
 #
 # Do NOT regenerate any key — existing clients pin the current server public key
 # and endpoint; preserving them is what makes a VPS move transparent.
@@ -18,18 +19,22 @@ wg_interfaces:
     dns_local: true # DNS -> local pihole (resolves *.bee.home + adblock)
     peers:
       - name: conformist
-        address: "10.0.0.10/32"
-        public_key: "CU5OUdpZE+s3O2NVqlN245c5NkWcKWY1f0y/oONfUno="
+        address: "10.0.0.20/32"
+        public_key: "PetNOsd56jQdhZimdp9azQPqxx5fBPInWEJFDvgtBjE="
+        preshared_key: "{{ wg0_conformist_psk }}" # sops
       - name: keenetic
         address: "10.0.0.100/32"
         public_key: "F8b7F0yeZS11HQQ75AXS+Uy/jGp6fYi6wpTJftbgwns="
+        preshared_key: "{{ wg0_keenetic_psk }}" # sops; same value on the router
         allowed_ips: ["10.0.0.100/32", "192.168.1.0/24"]
       - name: longero4ek
-        address: "10.0.0.13/32"
-        public_key: "hbDVXUFnX4ZNFgn26bECkF6a4leh4pohwzvrI7FofEw="
+        address: "10.0.0.23/32"
+        public_key: "a6bzwaYt4YY5mWd32CM7ANgIFn1KBBAbfs+lJbswKhE="
+        preshared_key: "{{ wg0_longero4ek_psk }}" # sops
       - name: macos
-        address: "10.0.0.11/32"
-        public_key: "ILanp7ClZqrSj8qMJgMjr54WfFCvgf4xhLBbJ6b7BCU="
+        address: "10.0.0.21/32"
+        public_key: "t3xknBW1A1GxI8I1iGqoDgmOGQrfcITFvfYW+9j4Xm0="
+        preshared_key: "{{ wg0_macos_psk }}" # sops
 
   wg1: # guests — internet egress only, NO LAN access, pihole as adblocker
     address: "10.0.40.1/24"
@@ -40,11 +45,13 @@ wg_interfaces:
     dns_local: true # DNS -> local pihole (adblock; internal names resolve but are unreachable)
     peers:
       - name: sservik
-        address: "10.0.40.10/32"
-        public_key: "vDe7rgubsHfNKmFIEBbnefqkMqq6VYklmC9AG09HYEE="
+        address: "10.0.40.11/32"
+        public_key: "NucVhm+lNVVmQcOaaYkJPCDBOgyCBXeBQMjaYOEuP20="
+        preshared_key: "{{ wg1_sservik_psk }}" # sops
       - name: masha
-        address: "10.0.40.20/32"
-        public_key: "aFQOHrsnTBMX6UROwUNTem4Drl1KS5SkIDEYsRMcCDQ="
+        address: "10.0.40.21/32"
+        public_key: "DH+gQcJlYe0uFiQkPqLaH9vOxR9+JnQSFRbgP6x8JG4="
+        preshared_key: "{{ wg1_masha_psk }}" # sops
 
 # The only things a container on this host may reach behind the tunnels
 # (wg-forward-guard). Everything else in the LAN and the WG subnets is

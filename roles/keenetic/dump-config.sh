@@ -80,6 +80,7 @@ if [[ "$SANITIZE" == "1" ]]; then
     -e 's/(password (nt|md5) ).*/\1<REDACTED>/' \
     -e 's/(authentication wpa-psk ns3 ).*/\1<REDACTED>/' \
     -e 's/(iapp key ns3 ).*/\1<REDACTED>/' \
+    -e 's/(preshared-key ).*/\1<REDACTED>/' \
     "$OUT" && rm -f "$OUT.bak"
   echo "==> sanitized secrets in $OUT"
 fi

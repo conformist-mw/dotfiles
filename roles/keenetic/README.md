@@ -80,6 +80,7 @@ and password-less — enabling them is Phase 2. The mesh (Buddy + Voyager) is ma
 | Peer endpoint | `conformist.name:51820` (the hetzner VPS) |
 | Router tunnel IP | `10.0.0.100/32` |
 | Peer allowed-ips | `0.0.0.0/0` |
+| Preshared key | per-peer PSK (`wireguard peer <hetzner pubkey>` → `preshared-key <psk>`); same value as `wg0_keenetic_psk` in hetzner's SOPS. Mismatch = no handshake |
 | Keepalive | 20s (keeps the NAT hole open — this router is behind **CGNAT**) |
 | MTU | 1324 |
 | Route | `10.0.0.0/24 → Wireguard0` |
@@ -135,7 +136,8 @@ keen-pbr (policy-routing some domains via the VPS WG) would instead need
 ## Secrets
 
 Never commit these in plaintext (this repo is shared). They are: the **admin password**,
-**Wi-Fi PSK**, and the **NextDNS auth token**. Only the admin password is needed by tooling
+**Wi-Fi PSK**, the **NextDNS auth token** and the **WireGuard preshared key** (its
+copy lives in `host_vars/hetzner/secrets.sops.yaml` as `wg0_keenetic_psk`). Only the admin password is needed by tooling
 here — store it in SOPS:
 
 ```yaml
@@ -144,6 +146,10 @@ keenetic_admin_password: <password>
 ```
 
 The Wi-Fi PSK and NextDNS token live only on the device.
+
+To set or rotate the WireGuard PSK, put the three CLI lines in a file outside the repo
+and run `just keenetic-apply <file>`. The CLI echoes every command back, key included,
+so keep that transcript out of logs and shared terminals.
 
 ---
 
