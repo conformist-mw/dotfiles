@@ -71,6 +71,13 @@
         "conformist-mw/sendmail"
       ],
       "ignoreUnstable": false
+    },
+    {
+      "description": "jellyfin went from 10.11.x to 12.x and now tags releases as major.minor; docker versioning only compares tags with the same number of parts, so it never offered 12.x. The regex also keeps out the daily builds and the timestamped 12.4.20261026-211555 aliases",
+      "matchPackageNames": [
+        "jellyfin/jellyfin"
+      ],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)(\\.(?<patch>\\d+))?$"
     }
   ]
 }

@@ -32,8 +32,9 @@
 
 - name: Jellyfin container
   community.docker.docker_container:
-    image: jellyfin/jellyfin:10.11.11
+    image: jellyfin/jellyfin:12.4
     name: jellyfin
+    hostname: jellyfin
     restart_policy: "unless-stopped"
     restart: true
     networks:
