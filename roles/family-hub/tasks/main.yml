@@ -49,6 +49,7 @@
 - name: Migrate the family-hub database
   community.docker.docker_container:
     name: family-hub-migrate
+    hostname: family-hub-migrate
     image: "{{ family_hub_image }}"
     pull: true
     entrypoint: /app/migrate
@@ -84,6 +85,7 @@
     image: "{{ family_hub_image }}"
     pull: true
     name: family-hub
+    hostname: family-hub
     restart: true
     restart_policy: "unless-stopped"
     user: "{{ puid }}:{{ pgid }}"

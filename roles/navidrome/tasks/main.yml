@@ -38,6 +38,7 @@
     image: deluan/navidrome:0.65.0
     pull: true
     name: "{{ app_name }}"
+    hostname: "{{ app_name }}"
     restart: true
     restart_policy: "unless-stopped"
     networks:

@@ -4,6 +4,7 @@
     image: ghcr.io/dmunozv04/isponsorblocktv:v2.11.0
     pull: true
     name: sponsorblock
+    hostname: sponsorblock
     restart_policy: "unless-stopped"
     volumes:
       - "{{ data_dir }}/sponsorblock:/app/data"

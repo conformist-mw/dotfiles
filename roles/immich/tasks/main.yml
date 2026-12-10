@@ -47,6 +47,7 @@
     image: ghcr.io/immich-app/postgres:17-vectorchord0.4.3
     pull: true
     name: "{{ app_name }}_database"
+    hostname: "{{ app_name }}-database"
     restart_policy: "unless-stopped"
     restart: true
     shm_size: "128M"
@@ -79,6 +80,7 @@
     image: ghcr.io/immich-app/immich-server:v3.4.2
     pull: true
     name: "{{ app_name }}"
+    hostname: "{{ app_name }}"
     restart_policy: "unless-stopped"
     restart: true
     networks:
@@ -144,6 +146,7 @@
     image: ghcr.io/immich-app/immich-machine-learning:v3.4.2
     pull: true
     name: "{{ app_name }}_machine_learning"
+    hostname: "{{ app_name }}-machine-learning"
     restart_policy: "unless-stopped"
     restart: true
     networks:

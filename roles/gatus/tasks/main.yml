@@ -59,6 +59,7 @@
 - name: Gatus container
   community.docker.docker_container:
     name: "{{ app_name }}"
+    hostname: "{{ app_name }}"
     image: ghcr.io/twin/gatus:v5.38.0
     pull: true
     restart_policy: "unless-stopped"

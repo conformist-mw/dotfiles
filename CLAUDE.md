@@ -53,6 +53,8 @@ Each host sets its own `docker_network`, `data_dir` and a `traefik_labels` templ
   to `community.docker.docker_container`.
 - Images are pinned to explicit tags (Renovate opens bump PRs); `pull: true`,
   `restart_policy: unless-stopped`, attached to `docker_network`.
+- `hostname:` repeats the container's `name:` (`_` → `-`), otherwise Docker uses the
+  container id and apps that show their hostname (jellyfin, dozzle) display it.
 - On hetzner, containers needing the Docker API go through `docker-socket-proxy`
   (`docker_socket_proxy` var), never a mounted `docker.sock`.
 - Roles are reused across hosts with play-level `vars` overrides (e.g. `homepage`, `speedtest`).

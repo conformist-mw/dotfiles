@@ -1,6 +1,7 @@
 - name: Redis
   community.docker.docker_container:
     name: redis
+    hostname: redis
     image: docker.io/library/redis:8
     pull: true
     restart_policy: "unless-stopped"

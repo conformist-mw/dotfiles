@@ -25,6 +25,7 @@
 - name: openGym api container
   community.docker.docker_container:
     name: "{{ app_name }}-api"
+    hostname: "{{ app_name }}-api"
     image: "{{ opengym_api_image }}"
     pull: true
     restart_policy: "unless-stopped"
@@ -62,6 +63,7 @@
 - name: openGym web container
   community.docker.docker_container:
     name: "{{ app_name }}-web"
+    hostname: "{{ app_name }}-web"
     image: "{{ opengym_web_image }}"
     pull: true
     restart_policy: "unless-stopped"

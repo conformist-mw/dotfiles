@@ -19,6 +19,7 @@
     image: gristlabs/grist:1.7.23
     pull: true
     name: "{{ app_name }}"
+    hostname: "{{ app_name }}"
     restart_policy: "unless-stopped"
     networks:
       - name: "{{ docker_network }}"

@@ -49,6 +49,7 @@
 - name: grist-etl container
   community.docker.docker_container:
     name: "{{ app_name }}"
+    hostname: "{{ app_name }}"
     image: "grist-etl:{{ grist_etl_sha }}"
     restart_policy: "unless-stopped"
     networks:

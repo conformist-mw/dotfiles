@@ -3,6 +3,7 @@
   community.docker.docker_container:
     image: olegsmedyuk/segments:v1.7.0
     name: segments
+    hostname: segments
     restart: true
     restart_policy: "unless-stopped"
     networks:

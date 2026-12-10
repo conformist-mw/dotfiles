@@ -32,6 +32,7 @@
   diff: false
   community.docker.docker_container:
     name: tinyauth
+    hostname: tinyauth
     image: "{{ tinyauth_image }}"
     pull: true
     restart_policy: "unless-stopped"

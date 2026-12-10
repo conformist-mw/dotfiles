@@ -28,6 +28,7 @@
 - name: Traefik container
   community.docker.docker_container:
     name: "{{ app_name }}"
+    hostname: "{{ app_name }}"
     image: "traefik:v3.8.1"
     restart: true
     restart_policy: "unless-stopped"

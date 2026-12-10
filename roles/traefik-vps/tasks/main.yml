@@ -26,6 +26,7 @@
   diff: false
   community.docker.docker_container:
     name: traefik
+    hostname: traefik
     image: "traefik:v3.8.1"
     restart: true
     pull: true
