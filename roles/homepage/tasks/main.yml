@@ -87,7 +87,7 @@
 - name: homepage container
   community.docker.docker_container:
     name: "{{ app_name }}"
-    image: ghcr.io/gethomepage/homepage:v2.9.1
+    image: ghcr.io/gethomepage/homepage:v2.10.0
     restart: true
     restart_policy: "unless-stopped"
     # Without it a bind dropped from `volumes` stays on the running container.
