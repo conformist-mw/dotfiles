@@ -27,7 +27,7 @@
   community.docker.docker_container:
     name: traefik
     hostname: traefik
-    image: "traefik:v3.8.1"
+    image: "traefik:v3.8.2"
     restart: true
     pull: true
     restart_policy: "unless-stopped"

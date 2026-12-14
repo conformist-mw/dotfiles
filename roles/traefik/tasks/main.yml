@@ -29,7 +29,7 @@
   community.docker.docker_container:
     name: "{{ app_name }}"
     hostname: "{{ app_name }}"
-    image: "traefik:v3.8.1"
+    image: "traefik:v3.8.2"
     restart: true
     restart_policy: "unless-stopped"
     ports:
