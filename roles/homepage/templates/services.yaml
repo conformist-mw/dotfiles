@@ -10,6 +10,8 @@
           type: jellyfin
           url: http://jellyfin:8096
           key: "{{ homepage_jellyfin_api_key }}"
+          # Jellyfin 12 dropped the /emby paths that version 1 of the widget calls.
+          version: 2
           enableBlocks: true
           enableNowPlaying: true
           enableUser: true
