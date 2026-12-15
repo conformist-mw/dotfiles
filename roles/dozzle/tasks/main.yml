@@ -2,6 +2,14 @@
   ansible.builtin.include_role:
     name: labels_generator
 
+# Dozzle keeps per-user settings in /data; without a volume it also treats every
+# recreate as a fresh install.
+- name: Ensure Dozzle data directory exists
+  ansible.builtin.file:
+    path: "{{ app_data_dir }}"
+    state: directory
+    mode: "0755"
+
 - name: Dozzle container
   community.docker.docker_container:
     name: "{{ app_name }}"
@@ -12,6 +20,7 @@
     # Through roles/docker-socket-proxy where the host has one (hetzner).
     networks: "{{ [{'name': docker_network}] + ([{'name': docker_socket_proxy.network}] if docker_socket_proxy is defined else []) }}"
     # Dozzle runs on both hosts; the label in its UI says which one these logs are from.
-    env: "{{ {'DOZZLE_HOSTNAME': inventory_hostname} | combine({'DOCKER_HOST': 'tcp://' ~ docker_socket_proxy.host ~ ':' ~ docker_socket_proxy.port} if docker_socket_proxy is defined else {}) }}"
-    volumes: "{{ [] if docker_socket_proxy is defined else ['/var/run/docker.sock:/var/run/docker.sock:ro'] }}"
+    # Everything is set here, so the setup wizard (11.6+) has nothing left to ask.
+    env: "{{ {'DOZZLE_HOSTNAME': inventory_hostname, 'DOZZLE_AUTH_PROVIDER': dozzle_auth_provider, 'DOZZLE_DISABLE_SETUP_WIZARD': 'true'} | combine({'DOCKER_HOST': 'tcp://' ~ docker_socket_proxy.host ~ ':' ~ docker_socket_proxy.port} if docker_socket_proxy is defined else {}) }}"
+    volumes: "{{ [app_data_dir ~ ':/data'] + ([] if docker_socket_proxy is defined else ['/var/run/docker.sock:/var/run/docker.sock:ro']) }}"
     labels: "{{ labels }}"

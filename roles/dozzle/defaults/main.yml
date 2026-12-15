@@ -1,3 +1,7 @@
 app_name: "dozzle"
 app_subdomain: "dozzle"
 app_port: 8080
+app_data_dir: "{{ data_dir }}/dozzle"
+# "forward-proxy" trusts Remote-User from the proxy; only safe where every route
+# to dozzle passes tinyauth (hetzner). bee is LAN-only and has no auth proxy.
+dozzle_auth_provider: "none"

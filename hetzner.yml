@@ -24,7 +24,7 @@
     - { role: crowdsec-web-ui, tags: [infra, crowdsec-web-ui] }
 
     # Applications
-    - { role: dozzle, tags: [apps, dozzle] }
+    - { role: dozzle, tags: [apps, dozzle], vars: { dozzle_auth_provider: forward-proxy } }
     - {
         role: homepage,
         tags: [apps, homepage],
