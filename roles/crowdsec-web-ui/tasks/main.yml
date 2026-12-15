@@ -67,7 +67,7 @@
   community.docker.docker_container:
     name: "{{ app_name }}"
     hostname: "{{ app_name }}"
-    image: ghcr.io/theduffman85/crowdsec-web-ui:2026.12.6
+    image: ghcr.io/theduffman85/crowdsec-web-ui:2026.12.7
     pull: true
     restart_policy: "unless-stopped"
     networks:
