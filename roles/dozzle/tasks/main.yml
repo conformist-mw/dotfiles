@@ -6,7 +6,7 @@
   community.docker.docker_container:
     name: "{{ app_name }}"
     hostname: "{{ app_name }}"
-    image: amir20/dozzle:v11.6.2
+    image: amir20/dozzle:v11.6.3
     pull: true
     restart_policy: "unless-stopped"
     # Through roles/docker-socket-proxy where the host has one (hetzner).
