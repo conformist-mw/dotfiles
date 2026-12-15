@@ -242,8 +242,8 @@ http:
           - url: http://192.168.1.222:2283
 
 # https://ssl-config.mozilla.org/#server=traefik&version=3.3.3&config=modern&guideline=5.7
-# An explicit curve list replaces Go's defaults, so the hybrid post-quantum key
-# exchange has to be listed or it is switched off (traefik >= 3.8.1 accepts it here).
+# An explicit curve list replaces Go's defaults, so newer groups have to be listed
+# or they are switched off (traefik >= 3.8.1 accepts the first one here).
 tls:
   options:
     modern:
