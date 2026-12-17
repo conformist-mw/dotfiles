@@ -60,6 +60,10 @@ family_hub_cost_prompt_min: "60"
 # against real ids. Set family_hub_people in host_vars/hetzner/secrets.sops.yaml.
 family_hub_people: ""
 
+# The same people by tinyauth login, for the web UI and the /app PWA. Empty for
+# the same reason; set family_hub_web_people in the same secrets file.
+family_hub_web_people: ""
+
 # Optional roster used to normalize the "who" of a captured appointment.
 # Deliberately empty here — this repo is public and those are family names.
 # Set family_hub_visit_people in host_vars/hetzner/secrets.sops.yaml to fill it.

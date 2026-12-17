@@ -144,6 +144,9 @@
       # Set explicitly rather than left to the app's default so that swapping
       # the auth proxy is one change, in one place, next to the other half.
       WEB_IDENTITY_HEADERS: "Remote-Name,Remote-User,Remote-Email"
+      # "<login>:<name>,..." for the same headers. tinyauth strips non-ASCII
+      # from them, so the family's names cannot be set on its side.
+      WEB_PEOPLE: "{{ family_hub_web_people }}"
       ICS_TOKEN: "{{ family_hub_ics_token }}"
       # The menu: morning picks, the evening check, the weekly suggestions.
       # Not behind NOTIFICATIONS_ENABLED: HA has no part in them any more.
