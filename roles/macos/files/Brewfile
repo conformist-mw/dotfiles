@@ -132,8 +132,6 @@ cask "db-browser-for-sqlite"
 cask "font-fira-code-nerd-font"
 # Disk partitioning tool
 cask "gdisk"
-# Speech to text application
-cask "handy"
 # Free and open-source media player (mpv-based, native macOS UI)
 cask "iina"
 # Tool for multi-language users
@@ -142,8 +140,6 @@ cask "input-source-pro"
 cask "orbstack"
 # Archive manager for data compression and backups
 cask "rar"
-# Control your tools with a few keystrokes
-cask "raycast"
 # System monitor for the menu bar
 cask "stats"
 # Git client
