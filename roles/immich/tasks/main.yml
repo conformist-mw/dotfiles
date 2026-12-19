@@ -77,7 +77,7 @@
 - name: Immich container
   community.docker.docker_container:
     # Pinned version (watchtower removed; image bumps now go through renovate PRs).
-    image: ghcr.io/immich-app/immich-server:v3.4.2
+    image: ghcr.io/immich-app/immich-server:v4.0.0
     pull: true
     name: "{{ app_name }}"
     hostname: "{{ app_name }}"
@@ -143,7 +143,7 @@
 - name: Immich machine learning container
   community.docker.docker_container:
     # Pinned version (watchtower removed; image bumps now go through renovate PRs).
-    image: ghcr.io/immich-app/immich-machine-learning:v3.4.2
+    image: ghcr.io/immich-app/immich-machine-learning:v4.0.0
     pull: true
     name: "{{ app_name }}_machine_learning"
     hostname: "{{ app_name }}-machine-learning"
