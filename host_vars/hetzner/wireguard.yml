@@ -35,6 +35,12 @@ wg_interfaces:
         address: "10.0.0.21/32"
         public_key: "t3xknBW1A1GxI8I1iGqoDgmOGQrfcITFvfYW+9j4Xm0="
         preshared_key: "{{ wg0_macos_psk }}" # sops
+      - name: teshcha # MikroTik hAP ac lite at the mother-in-law's, behind her D-Link and CGNAT
+        address: "10.0.0.24/32"
+        public_key: "hbGNYodciyo5qHwDBML16YQuVH3Dp4mRP21XbJo5u3Y="
+        preshared_key: "{{ wg0_teshcha_psk }}" # sops
+        allowed_ips: ["10.0.0.24/32", "192.168.0.0/24"]
+        reply_only: true # her LAN is reachable from home, never the other way
 
   wg1: # guests — internet egress only, NO LAN access, pihole as adblocker
     address: "10.0.40.1/24"

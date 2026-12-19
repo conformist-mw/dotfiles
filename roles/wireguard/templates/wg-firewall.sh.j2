@@ -17,6 +17,17 @@ EXT="{{ ext_if }}"
 GW="{{ iface.address.split('/')[0] }}"
 SUBNET="{{ iface.address }}"
 
+{% for peer in iface.peers if peer.reply_only | default(false) %}
+# --- {{ peer.name }}: reachable through the tunnel, opens nothing itself ---
+# Its LAN is a stranger's network and keenetic lets everything from the tunnel
+# into the home LAN. mangle PREROUTING sees the packet before routing and DNAT,
+# so this one rule covers this host, the other peers, the LAN behind them and
+# the docker-published ports alike.
+{%   for net in peer.allowed_ips | default([peer.address]) %}
+iptables -t mangle $R PREROUTING -i "$WG" -s {{ net }} -m conntrack ! --ctstate ESTABLISHED,RELATED -j DROP
+{%   endfor %}
+
+{% endfor %}
 {% if iface.isolated | default(false) %}
 # --- guests: hard-block any access to private networks (before egress accept) ---
 iptables $R FORWARD -i "$WG" -d 10.0.0.0/8     -j DROP

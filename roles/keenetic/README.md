@@ -83,7 +83,7 @@ and password-less — enabling them is Phase 2. The mesh (Buddy + Voyager) is ma
 | Preshared key | per-peer PSK (`wireguard peer <hetzner pubkey>` → `preshared-key <psk>`); same value as `wg0_keenetic_psk` in hetzner's SOPS. Mismatch = no handshake |
 | Keepalive | 20s (keeps the NAT hole open — this router is behind **CGNAT**) |
 | MTU | 1324 |
-| Route | `10.0.0.0/24 → Wireguard0` |
+| Routes | `10.0.0.0/24` and `192.168.0.0/24` (mother-in-law's LAN behind the `teshcha` peer) `→ Wireguard0` |
 
 The router **initiates** the tunnel (CGNAT means nothing can reach it inbound) and
 **advertises `192.168.1.0/24` into the tunnel**. That is how family VPN clients on hetzner
@@ -122,7 +122,8 @@ Running: `dhcp`, `dns-proxy`, `igmp-proxy`, `http`/`https`, `cifs`, `telnet`, `s
 
 ## Routing extras
 
-- `192.168.88.0/24 → 192.168.1.11` (the MikroTik runs its own subnet).
+- `192.168.0.0/24 → Wireguard0`: the mother-in-law's LAN, reached through the MikroTik there
+  (`teshcha` peer on hetzner `wg0`, `reply_only`, so nothing from her side gets in here).
 
 ## Firmware components
 

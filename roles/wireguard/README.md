@@ -28,6 +28,11 @@ optional `allowed_ips` and `preshared_key`). Behaviour flags:
 - `dns_local: true` — DNAT `:53` aimed at the gateway to `127.0.0.1` (pihole) and
   set `route_localnet` on the interface at PostUp.
 
+Per peer, `reply_only: true` drops every new connection that comes from the peer
+or the networks in its `allowed_ips`. Everything else in the tunnel can still reach
+the peer; the peer can only answer. Use it for a site you need to reach but don't
+trust, like a relative's LAN.
+
 The external interface for NAT is detected at deploy time
 (`ansible_default_ipv4.interface`) — nothing is hardcoded to `eth0`.
 
