@@ -154,5 +154,5 @@ cask "vivaldi"
 cask "wakatime"
 # GPU-accelerated cross-platform terminal emulator and multiplexer
 cask "wezterm"
-# Multiplayer code editor
-cask "zed", args: { no_quarantine: true }
+# Lightweight native code editor
+cask "winc"

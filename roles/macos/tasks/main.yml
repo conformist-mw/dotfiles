@@ -4,7 +4,6 @@
     state: directory
   loop:
     - config/git
-    - config/zed
     - config/agterm
     - config/revdiff
     - config/just
@@ -22,9 +21,6 @@
     - config/git/ignore
     - config/git/wt-config
     - config/starship.toml
-    - config/zed/keymap.json
-    - config/zed/settings.json
-    - config/zed/tasks.json
     - config/agterm/ghostty.conf
     - config/agterm/keymap.conf
     - config/agterm/restore-denylist.conf
