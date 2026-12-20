@@ -136,6 +136,8 @@ cask "gdisk"
 cask "iina"
 # Tool for multi-language users
 cask "input-source-pro"
+# Clipboard history manager
+cask "maccy"
 # Replacement for Docker Desktop
 cask "orbstack"
 # Archive manager for data compression and backups
