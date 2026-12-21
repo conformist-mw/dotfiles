@@ -8,6 +8,11 @@ api:
 entryPoints:
   web:
     address: ":80"
+    # The 60s default covers reading the whole request body, so it cut off every
+    # upload to dufs or immich that took longer. LAN only, so no limit is fine.
+    transport:
+      respondingTimeouts:
+        readTimeout: 0
     http:
       # Drops request headers whose names alias a managed one (X_Auth_User,
       # X.Auth.User for X-Auth-User), so a client can't spoof headers set
