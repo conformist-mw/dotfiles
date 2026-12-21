@@ -9,12 +9,68 @@
   ansible.builtin.copy:
     src: smb.conf
     dest: /etc/samba/smb.conf
+    validate: testparm -s %s
   register: samba_config
   become: true
 
 - name: Restart samba
   ansible.builtin.systemd:
     state: restarted
-    name: smbd
+    name: "{{ item }}"
+  loop:
+    - smbd
+    - nmbd
   when: samba_config.changed
+  become: true
+
+# --- discovery ----------------------------------------------------------------
+# Three protocols, because each kind of client looks in its own place:
+# mDNS (macOS, Linux, some Android apps), NetBIOS (nmbd above, older Android
+# apps), WS-Discovery (Windows).
+
+# Every container start or stop brings a veth up or down, and avahi was
+# re-announcing itself on each of them.
+- name: Keep avahi on the LAN bridge
+  ansible.builtin.lineinfile:
+    path: /etc/avahi/avahi-daemon.conf
+    regexp: '^#?allow-interfaces='
+    line: allow-interfaces=br0
+  register: samba_avahi_config
+  become: true
+
+- name: Announce the shares over mDNS
+  ansible.builtin.copy:
+    src: smb.service
+    dest: /etc/avahi/services/smb.service
+    mode: "0644"
+  become: true
+
+- name: Restart avahi
+  ansible.builtin.systemd:
+    state: restarted
+    name: avahi-daemon
+  when: samba_avahi_config.changed
+  become: true
+
+- name: Install the WS-Discovery daemon
+  ansible.builtin.apt:
+    name: wsdd-server
+    state: present
+  become: true
+
+- name: Configure the WS-Discovery daemon
+  ansible.builtin.copy:
+    dest: /etc/default/wsdd
+    content: |
+      # Managed by Ansible (roles/samba)
+      WSDD_PARAMS="--interface br0 --workgroup HOME"
+    mode: "0644"
+  register: samba_wsdd_config
+  become: true
+
+- name: Start the WS-Discovery daemon
+  ansible.builtin.systemd:
+    name: wsdd-server
+    enabled: true
+    state: "{{ 'restarted' if samba_wsdd_config.changed else 'started' }}"
   become: true
