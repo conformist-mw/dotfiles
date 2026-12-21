@@ -45,6 +45,6 @@ certificatesResolvers:
 accessLog:
   filePath: "/var/log/traefik/access.log"
   bufferingSize: 100
-  filters:
-    retryAttempts: true
-    statusCodes: "400-499,500-599"
+  # No status filter: with only 4xx/5xx kept, a successful login from a stranger
+  # left no trace. CrowdSec reads this file too and must not count ordinary
+  # browsing as crawling, see roles/crowdsec/templates/http-success-whitelist.yaml.j2.

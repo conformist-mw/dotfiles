@@ -1,0 +1,13 @@
+{# Traefik logs every request, so that successful logins are visible, but the
+   scenarios were tuned on a log holding only 4xx/5xx. Some of them never look at
+   the status: http-crawl-non_statics bans at 40 distinct non-static paths, which
+   one session in Home Assistant or Navidrome can reach. Keeping 1xx-3xx out of
+   the buckets leaves detection on errors only.
+
+   Field name verified with `cscli explain --type traefik`. #}
+name: local/http-success-whitelist
+description: "Keep successful HTTP responses out of the scenarios"
+whitelist:
+  reason: "successful response, not an attack signal"
+  expression:
+    - evt.Meta.service == 'http' && evt.Meta.http_status matches '^[123][0-9][0-9]$'
