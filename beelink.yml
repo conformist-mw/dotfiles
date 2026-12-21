@@ -25,6 +25,7 @@
 
     # Applications
     - { role: samba, tags: [apps, samba] }
+    - { role: dufs, tags: [apps, dufs] }
     - { role: jellyfin, tags: [apps, jellyfin] }
     - { role: navidrome, tags: [apps, navidrome] }
     - { role: dozzle, tags: [apps, dozzle] }

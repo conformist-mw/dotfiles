@@ -1,0 +1,31 @@
+- name: Include labels generator
+  ansible.builtin.include_role:
+    name: labels_generator
+
+# Created here so docker does not create it as root on first start.
+- name: Ensure the drop directory exists
+  ansible.builtin.file:
+    path: "{{ dufs_dir }}"
+    state: directory
+    owner: "{{ ansible_user }}"
+    group: "{{ ansible_user }}"
+    mode: "0775"
+  become: true
+
+# No login on purpose: a place for anyone on the LAN to pass a file to another
+# device. Everyone can also overwrite and delete, so nothing lives here for long
+# and nothing else is mounted.
+- name: Dufs container
+  community.docker.docker_container:
+    image: sigoden/dufs:v0.47.0
+    pull: true
+    name: "{{ app_name }}"
+    hostname: "{{ app_name }}"
+    restart_policy: "unless-stopped"
+    user: "{{ puid }}:{{ pgid }}"
+    networks:
+      - name: "{{ docker_network }}"
+    volumes:
+      - "{{ dufs_dir }}:/data"
+    command: ["/data", "--allow-all"]
+    labels: "{{ labels }}"
