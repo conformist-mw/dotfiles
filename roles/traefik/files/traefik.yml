@@ -9,7 +9,7 @@ entryPoints:
   web:
     address: ":80"
     # The 60s default covers reading the whole request body, so it cut off every
-    # upload to dufs or immich that took longer. LAN only, so no limit is fine.
+    # upload to weblist or immich that took longer. LAN only, so no limit is fine.
     transport:
       respondingTimeouts:
         readTimeout: 0

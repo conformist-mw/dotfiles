@@ -55,7 +55,7 @@
         description: "Pass a file between devices, no login"
         icon: "files"
         server: "local-docker"
-        container: "dufs"
+        container: "weblist"
     - Home Assistant:
         href: http://192.168.1.223:8123
         description: "Home automation (Raspberry Pi)"

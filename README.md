@@ -48,7 +48,7 @@ just list-tags-hetzner
 |----------|------|
 | Base | `base`, `beelink`, `docker`, `vim`, `vim-root`, `speedtest` |
 | Infra | `infra`, `k3s`, `traefik` |
-| Apps | `apps`, `samba`, `dufs`, `jellyfin`, `navidrome`, `dozzle`, `torrent`, `sponsorblock`, `homepage`, `immich`, `backup` |
+| Apps | `apps`, `samba`, `weblist`, `jellyfin`, `navidrome`, `dozzle`, `torrent`, `sponsorblock`, `homepage`, `immich`, `backup` |
 
 ### Hetzner
 | Category | Tags |

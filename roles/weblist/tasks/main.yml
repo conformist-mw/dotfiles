@@ -5,7 +5,7 @@
 # Created here so docker does not create it as root on first start.
 - name: Ensure the drop directory exists
   ansible.builtin.file:
-    path: "{{ dufs_dir }}"
+    path: "{{ weblist_dir }}"
     state: directory
     owner: "{{ ansible_user }}"
     group: "{{ ansible_user }}"
@@ -13,11 +13,11 @@
   become: true
 
 # No login on purpose: a place for anyone on the LAN to pass a file to another
-# device. Everyone can also overwrite and delete, so nothing lives here for long
-# and nothing else is mounted.
-- name: Dufs container
+# device, so nothing else is mounted. weblist cannot delete: clean up over the
+# ssd share or ssh. It also cuts any transfer off after 5 minutes (hardcoded).
+- name: Weblist container
   community.docker.docker_container:
-    image: sigoden/dufs:v0.47.0
+    image: ghcr.io/umputun/weblist:v0.23.4
     pull: true
     name: "{{ app_name }}"
     hostname: "{{ app_name }}"
@@ -26,6 +26,15 @@
     networks:
       - name: "{{ docker_network }}"
     volumes:
-      - "{{ dufs_dir }}:/data"
-    command: ["/data", "--allow-all"]
+      - "{{ weblist_dir }}:/data"
+    env:
+      LISTEN: ":8080"
+      ROOT_DIR: "/data"
+      THEME: "dark"
+      TITLE: "Drop"
+      MULTI_SELECT: "true"
+      UPLOAD_ENABLED: "true"
+      # MB; the default 64 is too small for games.
+      UPLOAD_MAX_SIZE: "2048"
+      UPLOAD_OVERWRITE: "true"
     labels: "{{ labels }}"

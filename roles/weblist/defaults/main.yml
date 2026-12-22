@@ -1,6 +1,6 @@
-app_name: "dufs"
+app_name: "weblist"
 app_subdomain: "drop"
-app_port: 5000
+app_port: 8080
 
 # Not on the hdd, which is nearly full. Also visible as "drop" in the ssd share.
-dufs_dir: "/mnt/ssd/drop"
+weblist_dir: "/mnt/ssd/drop"
