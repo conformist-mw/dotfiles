@@ -116,7 +116,8 @@ Running: `dhcp`, `dns-proxy`, `igmp-proxy`, `http`/`https`, `cifs`, `telnet`, `s
 
 - **`cifs`** shares the two USB-flash partitions: `backup` and `entware`. The flash also
   hosts Entware (`opkg disk entware:/`). The `bee` host rclone-pushes photos to the
-  `backup/` share nightly (see `roles/backup`).
+  `backup/` share nightly (see `roles/backup`), logging in as `backup_user`. `permissive`
+  is off: with it on, any login got in without a password.
 - **Hygiene candidates:** `telnet` (:23) is on — SSH is enough, disable it. `upnp` is on for
   Home — review. Stale `*.rpi.local` records — remove.
 
