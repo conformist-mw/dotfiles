@@ -103,10 +103,6 @@ The matching server side — `allowed_ips: 192.168.1.0/24` for the `keenetic` pe
 - Local DNS overrides: `*.bee.local → 192.168.1.222`. **Stale:** `*.rpi.local → 192.168.1.2`
   (that IP is now the TL-SG108E switch, not a Pi — cleanup candidate).
 
-> Note for the future keen-pbr idea: its `dns-override` would put keen-pbr's own dnsmasq in
-> front and bypass this `dns-proxy` path, so NextDNS would have to move to being keen-pbr's
-> upstream (a local DoH proxy). Not done — parked.
-
 ---
 
 ## Services & hygiene
@@ -114,10 +110,9 @@ The matching server side — `allowed_ips: 192.168.1.0/24` for the `keenetic` pe
 Running: `dhcp`, `dns-proxy`, `igmp-proxy`, `http`/`https`, `cifs`, `telnet`, `ssh`, `ntp`,
 `upnp`.
 
-- **`cifs`** shares the two USB-flash partitions: `backup` and `entware`. The flash also
-  hosts Entware (`opkg disk entware:/`). The `bee` host rclone-pushes photos to the
-  `backup/` share nightly (see `roles/backup`), logging in as `backup_user`. `permissive`
-  is off: with it on, any login got in without a password.
+- **`cifs`** shares one USB disk, `backup`. The `bee` host rclone-pushes photos and DB dumps
+  there nightly (see `roles/backup`), logging in as `backup_user`. `permissive` is off: with
+  it on, any login got in without a password.
 - **Hygiene candidates:** `telnet` (:23) is on — SSH is enough, disable it. `upnp` is on for
   Home — review. Stale `*.rpi.local` records — remove.
 
@@ -128,10 +123,10 @@ Running: `dhcp`, `dns-proxy`, `igmp-proxy`, `http`/`https`, `cifs`, `telnet`, `s
 
 ## Firmware components
 
-Entware/OPKG is installed on the flash. `opkg` is held mandatory by six kernel modules
-(`opkg-kmod-{audio,dvb-tuner,fs,tc,usbip,video}`) that aren't used — removable. The future
-keen-pbr (policy-routing some domains via the VPS WG) would instead need
-`opkg-kmod-netfilter` + `opkg-kmod-netfilter-addons`, which are **not** installed.
+Entware is switched off (`no opkg disk`): nothing used it, and it ran a second SSH server on
+:222. Its files are still on the 4 GB flash. The `opkg` component is held mandatory by six
+kernel modules (`opkg-kmod-{audio,dvb-tuner,fs,tc,usbip,video}`) that aren't used, so all of
+them are removable.
 
 ---
 
