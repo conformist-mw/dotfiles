@@ -46,7 +46,7 @@ just list-tags-hetzner
 ### Beelink
 | Category | Tags |
 |----------|------|
-| Base | `base`, `beelink`, `docker`, `vim`, `vim-root`, `speedtest` |
+| Base | `base`, `beelink`, `sshd`, `docker`, `vim`, `vim-root`, `speedtest` |
 | Infra | `infra`, `k3s`, `traefik` |
 | Apps | `apps`, `samba`, `weblist`, `jellyfin`, `navidrome`, `dozzle`, `torrent`, `sponsorblock`, `homepage`, `immich`, `backup` |
 

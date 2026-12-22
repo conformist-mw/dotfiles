@@ -128,3 +128,42 @@
         state: started
         daemon_reload: yes
       become: true
+
+# Keys only, like hetzner (roles/vps). Ansible needs passwordless sudo here, so
+# a guessed password would be root. Recovery without a key: monitor + keyboard.
+- name: Harden sshd
+  tags: [sshd]
+  become: true
+  block:
+    # 10-, not 99-: sshd keeps the first value it reads, and the installer's
+    # 50-cloud-init.conf says "PasswordAuthentication yes".
+    - name: Write the sshd hardening drop-in
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config.d/10-hardening.conf
+        mode: "0644"
+        content: |
+          # Managed by Ansible (roles/beelink)
+          PasswordAuthentication no
+          KbdInteractiveAuthentication no
+          PermitRootLogin no
+          X11Forwarding no
+      register: sshd_dropin
+
+    - name: Validate the sshd config
+      ansible.builtin.command: /usr/sbin/sshd -t
+      changed_when: false
+
+    - name: Reload sshd
+      ansible.builtin.systemd:
+        name: ssh
+        state: reloaded
+      when: sshd_dropin is changed
+  rescue:
+    - name: Remove the drop-in after a failure
+      ansible.builtin.file:
+        path: /etc/ssh/sshd_config.d/10-hardening.conf
+        state: absent
+
+    - name: Fail with the reason
+      ansible.builtin.fail:
+        msg: "The sshd hardening failed; the drop-in has been removed."
