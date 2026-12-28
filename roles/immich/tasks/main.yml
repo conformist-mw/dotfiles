@@ -34,9 +34,10 @@
     # /etc/postgresql/postgresql.conf on every start — that template, not the
     # cluster's postgresql.conf, is what carries shared_preload_libraries.
     #
-    # pg14 goes end-of-life on 2026-11-12, which is what moved this. A major
-    # version is not upgraded in place: the cluster was dumped, this tag
-    # initialised an empty one, and the dump was restored into it.
+    # Major versions go through the same tag with an `-upgrade` suffix: deploy
+    # it once, it runs pg_upgrade in place (new cluster in data/<major>, the old
+    # one kept as data/<major>.bak), then deploy the plain tag again. immich
+    # recreates the vector extension and its indexes on the next start.
     #
     # Rebuilding the database from a dump loses its per-database settings, and
     # immich sets one it then never sets again — every vector query fails with
@@ -44,7 +45,7 @@
     #     ALTER DATABASE immich SET vchordrq.probes = 1;
     # Search looks broken while the app looks healthy, so check it before
     # believing a restore worked.
-    image: ghcr.io/immich-app/postgres:17-vectorchord0.4.3
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
     pull: true
     name: "{{ app_name }}_database"
     hostname: "{{ app_name }}-database"
@@ -68,6 +69,16 @@
   # root, so app_data_dir and everything under it is root-owned.
   ansible.builtin.file:
     path: "{{ app_data_dir }}/media"
+    state: directory
+    owner: "1000"
+    group: "1000"
+    mode: "0755"
+  become: true
+
+- name: Ensure the immich server cache dir exists
+  # Not `cache`: that one belongs to the machine learning container.
+  ansible.builtin.file:
+    path: "{{ app_data_dir }}/server-cache"
     state: directory
     owner: "1000"
     group: "1000"
@@ -113,6 +124,7 @@
       # asset.originalPath and asset_file.path rewritten, so it gets its own
       # job with a fresh DB dump. Do NOT just re-point the mount above.
       - "{{ app_data_dir }}/media:/data"
+      - "{{ app_data_dir }}/server-cache:/cache"
       - "/mnt/ssd/photos:/home/user/photos"
       - "/etc/localtime:/etc/localtime:ro"
     user: "1000:1000"
