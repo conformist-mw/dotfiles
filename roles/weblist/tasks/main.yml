@@ -17,7 +17,7 @@
 # ssd share or ssh. It also cuts any transfer off after 5 minutes (hardcoded).
 - name: Weblist container
   community.docker.docker_container:
-    image: ghcr.io/umputun/weblist:v0.23.4
+    image: ghcr.io/umputun/weblist:v0.24.0
     pull: true
     name: "{{ app_name }}"
     hostname: "{{ app_name }}"
