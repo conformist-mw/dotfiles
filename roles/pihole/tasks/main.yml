@@ -11,7 +11,7 @@
   community.docker.docker_container:
     name: pihole
     hostname: pihole
-    image: pihole/pihole:2026.11.0
+    image: pihole/pihole:2026.12.0
     restart: true
     restart_policy: "unless-stopped"
     networks:
