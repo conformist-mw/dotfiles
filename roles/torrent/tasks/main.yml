@@ -6,7 +6,7 @@
   community.docker.docker_container:
     name: "{{ app_name }}"
     hostname: "{{ app_name }}"
-    image: "lscr.io/linuxserver/qbittorrent:5.3.2_v2.1.3-ls497"
+    image: "lscr.io/linuxserver/qbittorrent:5.3.2_v2.1.3-ls498"
     pull: true
     restart_policy: "unless-stopped"
     networks:
